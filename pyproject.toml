@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isochrone-service"
+version = "0.1.0"
+description = "Self-hosted isochrone service for OSRM and Valhalla — multi-band reachability polygons via pure-Python alpha shapes, a GeoJSON API, and a zero-build map UI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "geospatialrouting.com" }]
+keywords = ["isochrone", "osrm", "valhalla", "geojson", "alpha-shape", "gis"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: FastAPI",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.3",
+  "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+isochrone-service = "isochrone_service.cli:main"
+
+[project.urls]
+Homepage = "https://www.geospatialrouting.com"
+Source = "https://github.com/geospatialrouting/isochrone-service"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+isochrone_service = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+# B008: FastAPI dependency defaults are call-in-default by design.
+# RUF001/2/3: prose in docstrings uses real en dashes and minus signs.
+ignore = ["B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+# ui.py is one embedded HTML document; wrapping its CSS and JS hurts readability.
+"src/isochrone_service/ui.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+filterwarnings = ["error::DeprecationWarning:isochrone_service.*"]

@@ -1,0 +1,12 @@
+{
+  "origins": [
+    { "id": "amsterdam-centraal", "lon": 4.9003, "lat": 52.3791 },
+    { "id": "rotterdam-centraal", "lon": 4.4694, "lat": 51.9244 },
+    { "id": "utrecht-centraal", "lon": 5.1100, "lat": 52.0894 }
+  ],
+  "budgets": [300, 600, 900],
+  "mode": "foot",
+  "output": "bands",
+  "resolution": 24,
+  "concurrency": 3
+}

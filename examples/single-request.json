@@ -1,0 +1,10 @@
+{
+  "lon": 4.8952,
+  "lat": 52.3702,
+  "budgets": [300, 600, 900],
+  "mode": "bike",
+  "output": "cumulative",
+  "resolution": 24,
+  "alpha_factor": 2.0,
+  "simplify_tolerance_m": 25
+}
